@@ -1,0 +1,30 @@
+
+# Change directory and execute 'ls'
+function cl() {
+    DIR="$*";
+	# if no DIR given, go home
+	if [ $# -lt 1 ]; then 
+		DIR=$HOME;
+    fi;
+    builtin cd "${DIR}" && \
+    # use your preferred ls command
+	ls -F --color=auto
+}
+
+# Creates conda environment with python3.11, pandas and numpy
+function create_conda_env() {
+    if [ $# -eq 0 ]; then
+        echo "Usage: create_conda_env <env_name>"
+        return 1
+    fi
+
+    ENV_NAME=$1
+    conda create -n "$ENV_NAME" python=3.13 pandas numpy -y
+
+    if [ $? -eq 0 ]; then
+        echo "Conda environment '$ENV_NAME' created successfully with Python 3.13, pandas, and numpy."
+    else
+        echo "Failed to create the conda environment '$ENV_NAME'."
+        return 1
+    fi
+}
