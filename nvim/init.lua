@@ -17,6 +17,7 @@ vim.opt.autoindent = true
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = false -- hard tabs
+vim.opt.termguicolors = true
 
 vim.opt.wrapscan = false
 
@@ -46,6 +47,8 @@ vim.keymap.set("n", "<C-h>", "<C-w>h", { silent = true })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { silent = true })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { silent = true })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { silent = true })
+vim.keymap.set("i", "<C-c>", "<Esc>", { noremap = true })
+
 
 -- Keep cursor centered on half-page moves
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { silent = true })
@@ -208,4 +211,29 @@ require("lazy").setup({
       })
     end,
   },
+	-- Theme gruvbox
+  {
+  "ellisonleao/gruvbox.nvim",
+  priority = 1000,
+    config = function()
+      require("gruvbox").setup({
+        contrast = "hard",
+      })
+      vim.cmd.colorscheme("gruvbox")
+   end,
+  },
+	  {
+    "nvim-treesitter/nvim-treesitter",
+		branch="master",
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter.configs").setup({
+        ensure_installed = { "python", "lua", "vim", "vimdoc", "query" },
+        highlight = { enable = true },
+        indent = { enable = true },
+      })
+    end,
+  },
+
+
 }, {rocks={enabled=false},})

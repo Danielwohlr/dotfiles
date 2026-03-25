@@ -23,6 +23,9 @@
 	defaultBranch = main
 [diff]
     tool = nvimdiff
+[commit]
+	verbose = true
+	status = true
 
 [difftool "nvimdiff"]
     cmd = nvim -d $LOCAL $REMOTE
