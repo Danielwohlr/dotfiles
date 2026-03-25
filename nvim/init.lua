@@ -92,9 +92,10 @@ require("lazy").setup({
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       local telescope = require("telescope")
+      local builtin = require("telescope.builtin")
+
       telescope.setup({})
 
-      local builtin = require("telescope.builtin")
 
       -- VS Code: Ctrl-P quick open
       vim.keymap.set("n", "<C-p>", builtin.find_files, { desc = "Find files" })
@@ -102,6 +103,19 @@ require("lazy").setup({
       -- Useful extras (optional but minimal)
       vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Grep" })
       vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
+
+			vim.keymap.set("n", "<leader>fw", function()
+        builtin.grep_string({ search = vim.fn.expand("<cword>") })
+      end, { desc = "Grep word under cursor" })
+
+      vim.keymap.set("n", "<leader>fa", function()
+        builtin.find_files({ hidden = true, no_ignore = true })
+      end, { desc = "Find all files" })
+
+      vim.keymap.set("n", "<leader>fG", function()
+        builtin.live_grep({ additional_args = { "--hidden", "--no-ignore" } })
+      end, { desc = "Grep all files" })
+
     end,
   },
 
@@ -166,17 +180,15 @@ require("lazy").setup({
     -- Enable it
     vim.lsp.enable({ "pyright" })
 
-    -- Your VSCodeVim-like bindings
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "References" })
-    vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Type definition" })
-    vim.keymap.set("n", "gq", vim.lsp.buf.code_action, { desc = "Code action" })
+		local builtin = require("telescope.builtin")
 
-    -- “Peek-like” via Telescope lists
-    vim.keymap.set("n", "gpd", function() require("telescope.builtin").lsp_definitions() end)
-    vim.keymap.set("n", "gpi", function() require("telescope.builtin").lsp_implementations() end)
-    vim.keymap.set("n", "gpt", function() require("telescope.builtin").lsp_type_definitions() end)
-
-    vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "Hover" })
+		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Definition" })
+		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Declaration" })
+		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Implementation" })
+		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Type definition" })
+		vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover" })
+		vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
+		vim.keymap.set("n", "gr", builtin.lsp_references, { desc = "References" })
   end,
 },
 
@@ -234,6 +246,51 @@ require("lazy").setup({
       })
     end,
   },
+
+  {
+    "folke/flash.nvim",
+    event = "VeryLazy",
+    opts = {
+      modes = {
+        char = {
+          enabled = false,
+        },
+      },
+    },
+    keys = {
+      {
+        "<leader>s",
+        mode = { "n", "x" },
+        function()
+          require("flash").jump()
+        end,
+        desc = "Flash",
+      },
+      {
+        "<leader>r",
+        mode = "o",
+        function()
+          require("flash").remote()
+        end,
+        desc = "Remote Flash",
+      },
+    },
+  },
+	{
+	-- mini.surround:
+	-- sa: add
+	-- sd: delete
+	-- sr: replace
+	-- sf find
+	-- sF: find left
+	-- sh: highlight
+    "echasnovski/mini.surround",
+    version = false,
+    config = function()
+      require("mini.surround").setup()
+    end,
+  },
+
 
 
 }, {rocks={enabled=false},})

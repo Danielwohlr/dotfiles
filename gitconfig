@@ -1,31 +1,60 @@
 [user]
 	name = Daniel Wohlrath
 	email = wohlrath.daniel@seznam.cz
+
 [alias]
 	st = status
 	co = checkout
 	br = branch
 	# init new git repo with empty initial commit
-        start = !git init && git commit --allow-empty -m \"Initial commit\"
+	start = !git init && git commit --allow-empty -m \"Initial commit\"
 
 	# create a git repo including everything in this dir
 	initthis = !git init && git add . && git commit -m \"Bootstrap commit\"
-	# Open repo in browser
-	browse = "!f() { \
-          open `git remote -v \
-          | awk '/fetch/{print $2}' \
-          | sed -Ee 's#(git@|git://)#http://#' -e 's@com:@com/@'` \
-          | head -n1; \
-     	}; f"
+
+
 [core]
-	editor = vim
+	editor = nvim
+	pager = delta
+
 [init]
 	defaultBranch = main
-[diff]
-    tool = nvimdiff
+
 [commit]
 	verbose = true
 	status = true
 
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+		navigate = true
+		side-by-side = true
+		line-numbers = true
+		syntax-theme = gruvbox-dark
+		plus-style = "syntax #003800"
+		minus-style = "syntax #3f0001"
+		hunk-header-style = "file syntax"
+		file-style = "bold yellow"
+		file-decoration-style = "none"
+		line-number-style = "#5eacd3"
+		true-color = always
+
+[diff]
+    tool = nvimdiff
+		colorMoved = default
+
+[difftool]
+		prompt = false
+
 [difftool "nvimdiff"]
-    cmd = nvim -d $LOCAL $REMOTE
+		cmd = nvim -d "$LOCAL" "$REMOTE"
+
+[merge]
+		tool = nvimdiff
+
+[mergetool]
+		prompt = false
+
+[mergetool "nvimdiff"]
+		cmd = nvim -d "$LOCAL" "$BASE" "$REMOTE" "$MERGED"
