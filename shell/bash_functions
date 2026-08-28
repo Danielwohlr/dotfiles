@@ -1,14 +1,13 @@
-
 # Change directory and execute 'ls'
 function cl() {
     DIR="$*";
-	# if no DIR given, go home
-	if [ $# -lt 1 ]; then 
-		DIR=$HOME;
+        # if no DIR given, go home
+        if [ $# -lt 1 ]; then
+                DIR=$HOME;
     fi;
     builtin cd "${DIR}" && \
     # use your preferred ls command
-	ls -F --color=auto
+        ls -F --color=auto
 }
 
 # Creates conda environment with python3.11, pandas and numpy

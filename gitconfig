@@ -21,7 +21,7 @@
 	defaultBranch = main
 
 [commit]
-	verbose = true
+	template = /home/tfdawo/.gitmessage.txt
 	status = true
 
 [interactive]
