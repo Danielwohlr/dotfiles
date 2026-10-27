@@ -223,6 +223,19 @@ require("lazy").setup({
       })
     end,
   },
+	-- markdown-preview
+  {
+    "iamcco/markdown-preview.nvim",
+    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+    ft = { "markdown" },
+    build = function(plugin)
+      vim.opt.rtp:append(plugin.dir)
+      vim.fn["mkdp#util#install_sync"](true)
+    end,
+    keys = {
+      { "<leader>m", "<cmd>MarkdownPreviewToggle<CR>", desc = "Toggle Markdown preview" },
+    },
+  },
 	-- Theme gruvbox
   {
   "ellisonleao/gruvbox.nvim",
