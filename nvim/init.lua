@@ -59,6 +59,7 @@ vim.keymap.set("n", "<leader>tt", "<cmd>tabnew<CR>", { silent = true })
 vim.keymap.set("n", "<leader>tn", "<cmd>tabnext<CR>", { silent = true })
 vim.keymap.set("n", "<leader>tp", "<cmd>tabprevious<CR>", { silent = true })
 vim.keymap.set("n", "<leader>to", "<cmd>tabonly<CR>", { silent = true })
+vim.keymap.set("n", "<leader>tc", "<cmd>tabclose<CR>", { silent = true })
 
 -- Your custom clipboard helpers (optional; redundant with unnamedplus, but harmless)
 vim.keymap.set({ "n", "x" }, "gy", '"+y', { silent = true })
@@ -86,6 +87,7 @@ vim.opt.rtp:prepend(lazypath)
 -- Plugins (minimal set; no bloat)
 -- ============================================================================
 require("lazy").setup({
+  { import = "plugins.git" },
   -- Telescope (fuzzy search)
   {
     "nvim-telescope/telescope.nvim",
